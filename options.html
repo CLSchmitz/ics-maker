@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICS Maker - Settings</title>
+  <style>
+    body {
+      width: 500px;
+      padding: 30px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 24px;
+      margin: 0 0 10px 0;
+      color: #333;
+    }
+    .subtitle {
+      color: #6c757d;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #333;
+      font-size: 14px;
+    }
+    select,
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ced4da;
+      border-radius: 4px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    select:focus,
+    input[type="password"]:focus,
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+    }
+    .help-text {
+      font-size: 12px;
+      color: #6c757d;
+      margin-top: 5px;
+    }
+    .help-text a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .help-text a:hover {
+      text-decoration: underline;
+    }
+    button {
+      padding: 12px 24px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .status {
+      padding: 12px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      display: none;
+    }
+    .status.success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .status.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .toggle-visibility {
+      background: none;
+      border: none;
+      color: #007bff;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 0;
+      margin-left: 10px;
+    }
+    .toggle-visibility:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>ICS Maker Settings</h1>
+  <p class="subtitle">Configure your LLM provider and API key to generate ICS calendar files</p>
+  
+  <div id="status" class="status"></div>
+  
+  <form id="settingsForm">
+    <div class="form-group">
+      <label for="provider">LLM Provider</label>
+      <select id="provider" style="width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; font-size: 14px; box-sizing: border-box;">
+        <option value="openai">OpenAI</option>
+        <option value="anthropic">Anthropic Claude</option>
+        <option value="google">Google Gemini</option>
+        <option value="openrouter">OpenRouter (Multiple Models)</option>
+        <option value="together">Together AI</option>
+      </select>
+      <div class="help-text" id="providerHelp">
+        Select your preferred language model provider
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="model">Model</label>
+      <select id="model" style="width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; font-size: 14px; box-sizing: border-box;">
+        <!-- Populated dynamically -->
+      </select>
+      <div class="help-text">
+        Choose the specific model to use
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="apiKey">
+        API Key
+        <button type="button" class="toggle-visibility" id="toggleVisibility">Show</button>
+      </label>
+      <input type="password" id="apiKey" placeholder="Enter your API key..." autocomplete="off">
+      <div class="help-text" id="apiKeyHelp">
+        Your API key is stored locally and never shared. 
+        <a href="#" id="apiKeyLink" target="_blank">Get your API key</a>
+      </div>
+    </div>
+    
+    <button type="submit">Save Settings</button>
+  </form>
+
+  <script src="utils/api-providers.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
+
